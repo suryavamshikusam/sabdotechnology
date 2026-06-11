@@ -1,8 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+jest.mock('@paper-design/shaders-react', () => ({
+  MeshGradient: () => null,
+}));
+
+test('renders Sabado Technologies branding', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByAltText(/st logo/i)).toBeInTheDocument();
+  expect(screen.getByAltText(/sabado technologies/i)).toBeInTheDocument();
 });
