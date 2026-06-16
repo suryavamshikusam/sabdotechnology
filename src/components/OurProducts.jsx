@@ -128,7 +128,8 @@ const OurProducts = ({ onRingPeClick }) => {
   flex-direction: column;
   align-items: center;
   justify-content: center; /* Ensures inner phone image and label stay dead center */
-  cursor: default;
+  cursor: pointer;
+  text-decoration: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
   filter: drop-shadow(0 8px 24px rgba(0,0,0,0.10));
   outline: none;
@@ -205,24 +206,30 @@ const OurProducts = ({ onRingPeClick }) => {
 
       <div className="op-row">
         {/* Left Side: dtsSupplyChain Project Card */}
-        <div className="op-card" tabIndex={0} aria-label="dtsSupplyChain">
+        <a 
+          href="https://dts-beige.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="op-card" 
+          aria-label="dtsSupplyChain"
+        >
           <img src="/dts.png" alt="dtsSupplyChain" className="op-card__img" draggable="false" />
           <p className="op-card__name">dtsSupplyChain</p>
-        </div>
+        </a>
 
         <div className="op-divider" />
 
         {/* Right Side: RingPe Project Card triggering cross-workspace full screen frame overlay */}
-        <div 
+        <a 
+          href="https://ringpe.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="op-card op-card-clickable" 
-          tabIndex={0} 
           aria-label="Open RingPe Experience Platform"
-          onClick={onRingPeClick} 
-          onKeyDown={handleKeyDown}
         >
           <img src="/ringpe.png" alt="RingPe" className="op-card__img" draggable="false" />
           <p className="op-card__name" style={{ color: '#1a6ef5' }}>RingPe</p>
-        </div>
+        </a>
       </div>
 
     </section>
